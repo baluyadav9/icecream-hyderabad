@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scoops Ice Cream | Event Ice Cream Distribution, Hyderabad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mint: #e0457b;
+    --mint-2: #ef6b98;
+    --mint-dark: #a12c56;
+    --mint-light: #fdeaf1;
+    --choco: #2b1332;
+    --choco-2: #4a2350;
+    --cream: #fffaf5;
+    --cream-2: #fff1e6;
+    --gold: #f6a94a;
+    --text: #2b1332;
+    --muted: #7a6a78;
+    --radius: 22px;
+    --shadow-sm: 0 4px 16px rgba(43,19,50,0.08);
+    --shadow-md: 0 16px 40px rgba(224,69,123,0.16);
+    --shadow-lg: 0 24px 60px rgba(224,69,123,0.20);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, .brand-font { font-family: 'Fraunces', serif; }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+  ul { list-style: none; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+  ::selection { background: var(--mint); color: #fff; }
+
+  [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  [data-reveal].in-view { opacity: 1; transform: translateY(0); }
+
+  .ph {
+    background: linear-gradient(135deg, var(--mint) 0%, var(--mint-2) 60%, #f79bb8 100%);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    color: #fff; font-size: 1.6rem; font-weight: 600; border-radius: 20px;
+    position: relative; overflow: hidden; isolation: isolate;
+  }
+  .ph::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.35), transparent 45%);
+    z-index: -1;
+  }
+  .ph.choco { background: linear-gradient(135deg, var(--choco) 0%, var(--choco-2) 100%); }
+  .ph.gold { background: linear-gradient(135deg, var(--gold) 0%, #ffcf8a 100%); color: var(--choco); }
+
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,250,245,0.72);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border-bottom: 1px solid rgba(43,19,50,0.06);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px; max-width: 1160px; margin: 0 auto;
+  }
+  .logo { font-family: 'Fraunces', serif; font-size: 1.45rem; font-weight: 600; color: var(--mint-dark); letter-spacing: 0.2px; display: flex; align-items: center; gap: 8px; }
+  .logo span { color: var(--choco); font-weight: 500; }
+  .nav-links { display: flex; gap: 6px; font-weight: 500; font-size: 0.95rem; }
+  .nav-links a { color: var(--choco); padding: 8px 14px; border-radius: 999px; transition: all .25s; position: relative; }
+  .nav-links a:hover { background: var(--mint-light); color: var(--mint-dark); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; border-radius: 999px;
+    font-weight: 600; font-size: 0.95rem; transition: all .25s cubic-bezier(.2,.7,.2,1);
+    border: none; cursor: pointer; font-family: 'Outfit', sans-serif;
+  }
+  .btn:hover { transform: translateY(-3px); }
+  .btn-primary { background: linear-gradient(135deg, var(--mint-2), var(--mint-dark)); color: #fff; box-shadow: var(--shadow-md); }
+  .btn-primary:hover { box-shadow: var(--shadow-lg); }
+  .btn-outline { background: #fff; color: var(--mint-dark); border: 1.5px solid rgba(224,69,123,0.35); box-shadow: var(--shadow-sm); }
+  .btn-outline:hover { border-color: var(--mint); background: var(--mint-light); }
+  .btn-light { background: #fff; color: var(--mint-dark); }
+  .nav-cta { display: none; }
+  @media (min-width: 780px) { .nav-cta { display: inline-flex; } }
+
+  .burger { display: block; font-size: 1.5rem; background: none; border: none; color: var(--choco); cursor: pointer; }
+  @media (min-width: 780px) { .burger { display: none; } .nav-links { display: flex; } }
+  @media (max-width: 779px) {
+    .nav-links {
+      display: none; flex-direction: column; position: absolute; top: 68px; left: 16px; right: 16px;
+      background: #fff; padding: 16px; gap: 6px; border-radius: 18px; box-shadow: var(--shadow-md);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 12px 14px; }
+  }
+
+  .hero { position: relative; padding: 96px 0 80px; overflow: hidden; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.35; z-index: -1; }
+  .blob-1 { width: 420px; height: 420px; background: var(--mint-2); top: -140px; left: -120px; }
+  .blob-2 { width: 360px; height: 360px; background: var(--gold); bottom: -120px; right: -100px; opacity: 0.25; }
+  .hero-inner { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 900px) { .hero-inner { grid-template-columns: 1.05fr 0.95fr; } }
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px; background: var(--mint-light); color: var(--mint-dark);
+    padding: 8px 18px; border-radius: 999px; font-weight: 600; font-size: 0.78rem;
+    letter-spacing: 0.6px; margin-bottom: 22px; text-transform: uppercase;
+  }
+  h1 { font-size: 2.7rem; font-weight: 600; color: var(--choco); line-height: 1.12; margin-bottom: 20px; letter-spacing: -0.5px; }
+  h1 em { font-style: italic; color: var(--mint-dark); }
+  @media (min-width: 900px) { h1 { font-size: 3.6rem; } }
+  .hero p.lead { font-size: 1.15rem; color: var(--muted); margin-bottom: 32px; max-width: 480px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .stats { display: flex; gap: 36px; margin-top: 44px; flex-wrap: wrap; }
+  .stat b { display: block; font-family: 'Fraunces', serif; font-size: 2rem; color: var(--mint-dark); font-weight: 600; }
+  .stat span { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+
+  /* Hero image carousel */
+  .hero-carousel {
+    position: relative; height: 380px; border-radius: 24px; overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .carousel-track { display: flex; height: 100%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .carousel-slide {
+    min-width: 100%; height: 100%; border-radius: 0; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px;
+  }
+  .carousel-slide small { font-size: 0.85rem; font-weight: 400; opacity: 0.85; }
+  .carousel-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.9);
+    border: none; width: 42px; height: 42px; border-radius: 50%; font-size: 1.3rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; color: var(--choco);
+    box-shadow: var(--shadow-sm); z-index: 5; transition: background .2s, transform .2s;
+  }
+  .carousel-arrow:hover { background: #fff; transform: translateY(-50%) scale(1.08); }
+  .carousel-arrow.prev { left: 14px; }
+  .carousel-arrow.next { right: 14px; }
+  .carousel-dots { position: absolute; bottom: 16px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; z-index: 5; }
+  .carousel-dots button {
+    width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.55); border: none;
+    cursor: pointer; padding: 0; transition: all .25s;
+  }
+  .carousel-dots button.active { background: #fff; width: 24px; border-radius: 6px; }
+
+  section { padding: 90px 0; }
+  .section-head { text-align: center; max-width: 620px; margin: 0 auto 52px; }
+  .section-head .tag { display: inline-flex; }
+  .section-head h2 { font-size: 2.2rem; font-weight: 600; color: var(--choco); margin: 12px 0 14px; letter-spacing: -0.4px; }
+  .section-head p { color: var(--muted); font-size: 1.02rem; }
+
+  .services-grid { display: grid; gap: 28px; }
+  @media (min-width: 780px) { .services-grid { grid-template-columns: 1fr 1fr; } }
+  .service-card {
+    background: #fff; border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(43,19,50,0.05); transition: transform .3s, box-shadow .3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+  .service-card .ph { height: 180px; margin-bottom: 24px; }
+  .service-card h3 { color: var(--choco); font-size: 1.5rem; font-weight: 600; margin-bottom: 10px; }
+  .service-card p { color: var(--muted); margin-bottom: 18px; }
+  .service-card ul { margin-bottom: 22px; }
+  .service-card li { padding: 7px 0; color: var(--text); font-size: 0.96rem; display: flex; align-items: center; gap: 10px; }
+  .service-card li::before {
+    content: "OK"; width: 20px; height: 20px; background: var(--mint-light); color: var(--mint-dark);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 700; flex-shrink: 0;
+  }
+
+  .why-grid { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .why-card { text-align: center; padding: 30px 20px; border-radius: 18px; transition: background .3s; }
+  .why-card:hover { background: var(--mint-light); }
+  .why-card .icon {
+    width: 64px; height: 64px; border-radius: 20px; background: linear-gradient(135deg, var(--mint-light), #fff);
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;
+    font-size: 1.4rem; font-weight: 700; color: var(--mint-dark); box-shadow: var(--shadow-sm);
+  }
+  .why-card h4 { color: var(--choco); margin-bottom: 8px; font-size: 1.08rem; font-weight: 600; }
+  .why-card p { color: var(--muted); font-size: 0.92rem; }
+
+  .pricing-bg { background: linear-gradient(180deg, var(--mint-light) 0%, var(--cream) 100%); position: relative; }
+  .pricing-grid { display: grid; gap: 28px; }
+  @media (min-width: 780px) { .pricing-grid { grid-template-columns: repeat(3, 1fr); } }
+  .price-card {
+    background: #fff; border-radius: var(--radius); padding: 34px; text-align: center;
+    box-shadow: var(--shadow-sm); position: relative; transition: transform .3s, box-shadow .3s;
+  }
+  .price-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+  .price-card.featured { border: 2px solid var(--mint); transform: scale(1.04); background: linear-gradient(180deg, #fff, var(--mint-light)); }
+  .price-card.featured:hover { transform: scale(1.04) translateY(-6px); }
+  .price-card .badge {
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--mint-2), var(--mint-dark)); color: #fff; padding: 6px 18px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.4px; box-shadow: var(--shadow-sm);
+  }
+  .price-card h3 { color: var(--choco); margin-bottom: 6px; font-size: 1.25rem; font-weight: 600; }
+  .price-card .price { font-family: 'Fraunces', serif; font-size: 2.3rem; color: var(--mint-dark); font-weight: 600; margin: 12px 0; }
+  .price-card .price span { font-family: 'Outfit', sans-serif; font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+  .price-card ul { text-align: left; margin: 22px 0; }
+  .price-card li { padding: 7px 0; font-size: 0.92rem; color: var(--text); display: flex; align-items: center; gap: 10px; }
+  .price-card li::before {
+    content: "OK"; width: 18px; height: 18px; background: var(--mint-light); color: var(--mint-dark);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.55rem; font-weight: 700; flex-shrink: 0;
+  }
+  .price-note { text-align: center; margin-top: 34px; color: var(--muted); font-size: 0.9rem; font-style: italic; }
+
+  .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (min-width: 700px) { .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
+  .gallery-grid .ph { height: 170px; font-size: 1.7rem; transition: transform .3s; }
+  .gallery-grid .ph:hover { transform: scale(1.04) rotate(-1deg); }
+
+  .testi-bg { background: linear-gradient(160deg, var(--choco) 0%, #180a1c 100%); color: #fff; position: relative; overflow: hidden; }
+  .testi-bg .section-head h2 { color: #fff; }
+  .testi-bg .section-head p { color: #d9c6d9; }
+  .testi-bg .tag { background: rgba(255,255,255,0.08); color: var(--gold); }
+  .testi-grid { display: grid; gap: 26px; }
+  @media (min-width: 780px) { .testi-grid { grid-template-columns: repeat(3, 1fr); } }
+  .testi-card {
+    background: rgba(255,255,255,0.06); border-radius: 18px; padding: 30px; border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(6px); transition: transform .3s, background .3s;
+  }
+  .testi-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.1); }
+  .testi-card p.quote { font-family: 'Fraunces', serif; font-style: italic; font-size: 1.05rem; color: #f2e6f0; margin-bottom: 18px; line-height: 1.5; }
+  .testi-card .who { font-weight: 600; color: var(--gold); font-size: 0.88rem; }
+
+  .coverage-list { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
+  .coverage-list span {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); padding: 9px 20px; border-radius: 999px;
+    font-size: 0.85rem; color: #f2e6f0; font-weight: 500;
+  }
+
+  .cta-band {
+    background: linear-gradient(120deg, var(--mint-2), var(--mint-dark));
+    color: #fff; text-align: center; padding: 70px 24px; border-radius: 32px;
+    margin: 0 24px; position: relative; overflow: hidden;
+  }
+  .cta-band::before {
+    content: ""; position: absolute; width: 300px; height: 300px; background: rgba(255,255,255,0.08);
+    border-radius: 50%; top: -100px; right: -60px;
+  }
+  .cta-band h2 { font-size: 2.1rem; margin-bottom: 14px; font-weight: 600; }
+  .cta-band p { margin-bottom: 28px; color: #fde3ee; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+  .contact-grid { display: grid; gap: 40px; }
+  @media (min-width: 820px) { .contact-grid { grid-template-columns: 1fr 1.1fr; } }
+  .contact-card {
+    background: #fff; border-radius: var(--radius); padding: 34px; box-shadow: var(--shadow-sm);
+  }
+  .contact-item { display: flex; gap: 16px; margin-bottom: 22px; align-items: flex-start; }
+  .contact-item .icon {
+    width: 46px; height: 46px; background: var(--mint-light); border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.8rem; font-weight: 700; color: var(--mint-dark);
+  }
+  .contact-item h4 { color: var(--choco); font-size: 0.95rem; margin-bottom: 3px; font-weight: 600; }
+  .contact-item p, .contact-item a { color: var(--muted); font-size: 0.92rem; }
+  form { display: flex; flex-direction: column; gap: 16px; }
+  form input, form select, form textarea {
+    padding: 14px 18px; border-radius: 12px; border: 1.5px solid #f3ddc9; font-family: inherit; font-size: 0.96rem;
+    background: var(--cream-2); transition: border-color .2s, background .2s;
+  }
+  form input:focus, form select:focus, form textarea:focus {
+    outline: none; border-color: var(--mint); background: #fff;
+  }
+  form label { font-size: 0.85rem; font-weight: 600; color: var(--choco); margin-bottom: -10px; }
+
+  footer { background: var(--choco); color: #d9c6d9; padding: 50px 0 24px; margin-top: 70px; }
+  .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; margin-bottom: 30px; }
+  .footer-grid h4 { color: #fff; margin-bottom: 14px; font-family: 'Fraunces', serif; font-weight: 600; }
+  .footer-grid a { display: block; color: #d9c6d9; font-size: 0.92rem; padding: 5px 0; transition: color .2s; }
+  .footer-grid a:hover { color: var(--gold); }
+  .footer-bottom { text-align: center; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 22px; color: #a894a6; }
+
+  .wa-float {
+    position: fixed; bottom: 26px; right: 26px; z-index: 200;
+    background: #25D366; color: #fff; width: 62px; height: 62px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.28); animation: pulse 2.5s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+    70% { box-shadow: 0 0 0 16px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Scoops <span>Ice Cream</span></div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary nav-cta">Get a Quote</a>
+    <button class="burger" onclick="document.getElementById('navLinks').classList.toggle('open')">MENU</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="wrap hero-inner">
+    <div data-reveal>
+      <span class="tag">Chandanagar, Hyderabad</span>
+      <h1>Ice Cream for Every <em>Celebration</em>, Delivered Right</h1>
+      <p class="lead">By Payohima Distributors -- Hyderabad's live ice cream counters and bulk supply for weddings, corporate events, and parties. Trusted event distribution experience, now scooped fresh at your venue.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20ice%20cream%20at%20my%20event." class="btn btn-primary" target="_blank">WhatsApp for a Quote</a>
+        <a href="#pricing" class="btn btn-outline">See Packages</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>2</b><span>Service Formats</span></div>
+        <div class="stat"><b>Hyderabad</b><span>Wide Coverage</span></div>
+        <div class="stat"><b>24 hrs</b><span>Quote Response</span></div>
+      </div>
+    </div>
+
+    <!-- Hero image carousel: swap each .carousel-slide's inner text for a real <img src="..."> when photos are ready -->
+    <div class="hero-carousel" data-reveal>
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide ph"><strong>Live Counter</strong><small>Photo 1 of 5</small></div>
+        <div class="carousel-slide ph choco"><strong>Bulk Supply</strong><small>Photo 2 of 5</small></div>
+        <div class="carousel-slide ph gold"><strong>Wedding Setup</strong><small>Photo 3 of 5</small></div>
+        <div class="carousel-slide ph"><strong>Corporate Event</strong><small>Photo 4 of 5</small></div>
+        <div class="carousel-slide ph choco"><strong>Happy Guests</strong><small>Photo 5 of 5</small></div>
+      </div>
+      <button class="carousel-arrow prev" onclick="changeSlide(-1)" aria-label="Previous photo">&#8249;</button>
+      <button class="carousel-arrow next" onclick="changeSlide(1)" aria-label="Next photo">&#8250;</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="tag">What We Offer</span>
+      <h2>Two Ways to Serve Your Event</h2>
+      <p>Whether it's a full experiential setup or straightforward bulk delivery, we fit the format to your event.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" data-reveal>
+        <div class="ph">Live Counter Photo</div>
+        <h3>Live Ice Cream Counter</h3>
+        <p>A server, a cart, and a live scooping experience your guests will remember -- built for weddings, sangeets, and parties.</p>
+        <ul>
+          <li>On-site server &amp; cart setup</li>
+          <li>6-12 flavor choices</li>
+          <li>Flexible service duration</li>
+          <li>Optional toppings/waffle bar</li>
+        </ul>
+        <a href="#pricing" class="btn btn-outline">View Pricing</a>
+      </div>
+      <div class="service-card" data-reveal>
+        <div class="ph choco">Bulk Supply Photo</div>
+        <h3>Bulk Supply</h3>
+        <p>Tubs and packaged ice cream delivered in bulk for caterers, corporate pantries, and self-service event setups.</p>
+        <ul>
+          <li>Delivered fresh, on schedule</li>
+          <li>Volume discounts available</li>
+          <li>Ideal for corporate &amp; institutional events</li>
+          <li>Multiple flavor &amp; pack sizes</li>
+        </ul>
+        <a href="#pricing" class="btn btn-outline">View Pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="tag">Why Scoops</span>
+      <h2>Built on Real Distribution Experience</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card" data-reveal>
+        <div class="icon">01</div>
+        <h4>Reliable Logistics</h4>
+        <p>Backed by an established event supply &amp; distribution operation, not a one-off vendor.</p>
+      </div>
+      <div class="why-card" data-reveal>
+        <div class="icon">02</div>
+        <h4>Hyderabad-Wide</h4>
+        <p>Serving venues across Hyderabad, based in Chandanagar.</p>
+      </div>
+      <div class="why-card" data-reveal>
+        <div class="icon">03</div>
+        <h4>Transparent Pricing</h4>
+        <p>No hidden costs -- clear per-guest and bulk pricing upfront.</p>
+      </div>
+      <div class="why-card" data-reveal>
+        <div class="icon">04</div>
+        <h4>Fast Response</h4>
+        <p>Quotes on WhatsApp usually within a few hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing-bg">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="tag">Packages</span>
+      <h2>Simple, Transparent Pricing</h2>
+      <p>Starting prices below -- final quote depends on guest count, flavors, and service hours.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card" data-reveal>
+        <h3>Bulk Supply</h3>
+        <div class="price">Rs XX <span>/ tub</span></div>
+        <ul>
+          <li>Delivery included</li>
+          <li>Multiple flavors</li>
+          <li>Volume discounts</li>
+          <li>Best for corporate &amp; catering</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Enquire</a>
+      </div>
+      <div class="price-card featured" data-reveal>
+        <span class="badge">Most Popular</span>
+        <h3>Live Counter</h3>
+        <div class="price">Rs XX <span>/ guest</span></div>
+        <ul>
+          <li>Server + cart setup</li>
+          <li>6-12 flavors</li>
+          <li>Set service window</li>
+          <li>Best for weddings &amp; parties</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Enquire</a>
+      </div>
+      <div class="price-card" data-reveal>
+        <h3>Premium Add-ons</h3>
+        <div class="price">Rs XX <span>/ add-on</span></div>
+        <ul>
+          <li>Waffle/toppings bar</li>
+          <li>Extended service hours</li>
+          <li>Branded cart for corporate</li>
+          <li>Extra flavor selections</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Enquire</a>
+      </div>
+    </div>
+    <p class="price-note">* Replace Rs XX with real pricing once finalized -- approximate ranges work fine to start.</p>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="tag">Gallery</span>
+      <h2>Moments We've Served</h2>
+      <p>Photo placeholders below -- swap in real event photos as they come in.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="ph" data-reveal>Photo</div>
+      <div class="ph choco" data-reveal>Photo</div>
+      <div class="ph gold" data-reveal>Photo</div>
+      <div class="ph" data-reveal>Photo</div>
+      <div class="ph choco" data-reveal>Photo</div>
+      <div class="ph gold" data-reveal>Photo</div>
+      <div class="ph" data-reveal>Photo</div>
+      <div class="ph choco" data-reveal>Photo</div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="testi-bg">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="tag">Reviews</span>
+      <h2>What Clients Say</h2>
+      <p>Placeholder quotes below -- replace with real client testimonials as you collect them.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card" data-reveal>
+        <p class="quote">The live counter was the highlight of our wedding reception. Guests kept coming back for seconds.</p>
+        <div class="who">Placeholder, Wedding Client</div>
+      </div>
+      <div class="testi-card" data-reveal>
+        <p class="quote">Smooth bulk delivery for our office anniversary -- on time and great flavor variety.</p>
+        <div class="who">Placeholder, Corporate Client</div>
+      </div>
+      <div class="testi-card" data-reveal>
+        <p class="quote">Booked them for my daughter's birthday -- professional setup and the kids loved it.</p>
+        <div class="who">Placeholder, Private Event</div>
+      </div>
+    </div>
+    <div class="section-head" style="margin-top:44px; margin-bottom:0;" data-reveal>
+      <p>Areas we serve across Hyderabad</p>
+      <div class="coverage-list">
+        <span>Chandanagar</span><span>Gachibowli</span><span>Kondapur</span><span>Madhapur</span>
+        <span>Banjara Hills</span><span>Jubilee Hills</span><span>Secunderabad</span><span>+ More</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-band" data-reveal>
+      <h2>Planning an Event?</h2>
+      <p>Send us your event date, guest count, and location -- we'll get back with a quote within a few hours.</p>
+      <a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20ice%20cream%20at%20my%20event." class="btn btn-light" target="_blank">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="tag">Get In Touch</span>
+      <h2>Request a Quote</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card" data-reveal>
+        <div class="contact-item">
+          <div class="icon">Loc</div>
+          <div><h4>Location</h4><p>Chandanagar, Hyderabad, Telangana</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">WA</div>
+          <div><h4>WhatsApp</h4><a href="https://wa.me/919999999999" target="_blank">+91 99999 99999 (placeholder)</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">IG</div>
+          <div><h4>Instagram</h4><a href="#" target="_blank">@scoops.hyderabad (placeholder)</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">Time</div>
+          <div><h4>Response Time</h4><p>Usually within a few hours</p></div>
+        </div>
+      </div>
+      <div class="contact-card" data-reveal>
+        <form onsubmit="return sendToWhatsApp(event)">
+          <label>Name</label>
+          <input type="text" id="f-name" required placeholder="Your name">
+          <label>Event Date</label>
+          <input type="date" id="f-date" required>
+          <label>Guest Count</label>
+          <input type="number" id="f-guests" placeholder="e.g. 150" required>
+          <label>Package Interested In</label>
+          <select id="f-package">
+            <option>Live Counter</option>
+            <option>Bulk Supply</option>
+            <option>Not sure yet</option>
+          </select>
+          <label>Location / Venue Area</label>
+          <input type="text" id="f-location" placeholder="e.g. Gachibowli">
+          <button type="submit" class="btn btn-primary" style="margin-top:8px; justify-content:center;">Send via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Scoops Ice Cream</h4>
+        <p style="font-size:0.85rem; max-width:260px;">By Payohima Distributors -- ice cream distribution for events across Hyderabad.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="https://wa.me/919999999999" target="_blank">WhatsApp</a>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      Copyright <span id="year"></span> Scoops Ice Cream / Payohima Distributors. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20ice%20cream%20at%20my%20event." class="wa-float" target="_blank" title="Chat on WhatsApp">Chat</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function sendToWhatsApp(e) {
+    e.preventDefault();
+    const name = document.getElementById('f-name').value;
+    const date = document.getElementById('f-date').value;
+    const guests = document.getElementById('f-guests').value;
+    const pkg = document.getElementById('f-package').value;
+    const loc = document.getElementById('f-location').value;
+    const msg = "Hi, I'd like a quote.%0AName: " + name + "%0AEvent Date: " + date + "%0AGuests: " + guests + "%0APackage: " + pkg + "%0ALocation: " + loc;
+    window.open("https://wa.me/919999999999?text=" + msg, '_blank');
+    return false;
+  }
+
+  document.querySelectorAll('#navLinks a').forEach(function(a) {
+    a.addEventListener('click', function() { document.getElementById('navLinks').classList.remove('open'); });
+  });
+
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(function(el) { io.observe(el); });
+
+  // Hero image carousel (5 slides)
+  var slideIndex = 0;
+  var totalSlides = 5;
+  var track = document.getElementById('carouselTrack');
+  var dotsWrap = document.getElementById('carouselDots');
+  var autoplayTimer;
+
+  for (var i = 0; i < totalSlides; i++) {
+    (function(i) {
+      var dot = document.createElement('button');
+      if (i === 0) dot.classList.add('active');
+      dot.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+      dot.addEventListener('click', function() { goToSlide(i); resetAutoplay(); });
+      dotsWrap.appendChild(dot);
+    })(i);
+  }
+
+  function updateCarousel() {
+    track.style.transform = 'translateX(-' + (slideIndex * 100) + '%)';
+    var dots = dotsWrap.querySelectorAll('button');
+    dots.forEach(function(d, i) { d.classList.toggle('active', i === slideIndex); });
+  }
+  function changeSlide(dir) {
+    slideIndex = (slideIndex + dir + totalSlides) % totalSlides;
+    updateCarousel();
+  }
+  function goToSlide(i) {
+    slideIndex = i;
+    updateCarousel();
+  }
+  function resetAutoplay() {
+    clearInterval(autoplayTimer);
+    autoplayTimer = setInterval(function() { changeSlide(1); }, 4500);
+  }
+  resetAutoplay();
+</script>
+
+</body>
+</html>
