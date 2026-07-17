@@ -113,19 +113,30 @@
     .nav-links a { padding: 12px 14px; }
   }
 
-  /* ===== Hero: clean light background + photo carousel + floating badges (Apsara-style) ===== */
+  /* ===== Hero: full-bleed photo carousel with overlaid text ===== */
   .hero {
     position: relative;
-    padding: 64px 0 40px;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
     overflow: hidden;
-    background: linear-gradient(180deg, var(--mint-light) 0%, var(--cream) 78%);
   }
-  .hero-blob { position: absolute; border-radius: 50%; filter: blur(70px); z-index: 0; }
-  .hero-blob.b1 { width: 380px; height: 380px; background: rgba(224,69,123,0.18); top: -160px; left: -100px; }
-  .hero-blob.b2 { width: 320px; height: 320px; background: rgba(246,169,74,0.20); bottom: -120px; right: -80px; }
+  @media (min-width: 780px) { .hero { min-height: 680px; } }
 
-  .hero-inner { position: relative; z-index: 1; display: grid; gap: 40px; align-items: center; }
-  @media (min-width: 900px) { .hero-inner { grid-template-columns: 1fr 1fr; gap: 20px; } }
+  .hero-carousel-bg { position: absolute; inset: 0; z-index: 0; }
+  .hero-carousel-bg .carousel-track { display: flex; height: 100%; width: 500%; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .hero-carousel-bg .carousel-slide { width: 20%; height: 100%; flex-shrink: 0; }
+  .hero-carousel-bg .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .hero-overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(100deg, rgba(24,10,20,0.86) 0%, rgba(24,10,20,0.58) 40%, rgba(24,10,20,0.22) 66%, rgba(24,10,20,0.12) 100%),
+      linear-gradient(0deg, rgba(24,10,20,0.5) 0%, rgba(24,10,20,0) 32%);
+  }
+
+  .hero-inner { position: relative; z-index: 2; }
+  .hero-content { max-width: 620px; padding: 90px 0; }
 
   .tag {
     display: inline-flex; align-items: center; gap: 6px;
@@ -133,55 +144,41 @@
     padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 0.72rem;
     letter-spacing: 0.8px; margin-bottom: 20px; text-transform: uppercase; box-shadow: var(--shadow-sm);
   }
+  .hero .tag { background: rgba(255,255,255,0.16); color: #fff; backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.3); box-shadow: none; }
 
   h1 { font-size: 2.6rem; font-weight: 700; color: var(--choco); line-height: 1.1; margin-bottom: 22px; letter-spacing: -1px; }
   h1 em { font-style: italic; color: var(--mint-dark); }
+  .hero h1 { color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,0.35); }
+  .hero h1 .scribble { color: var(--gold); font-style: italic; }
+  .hero h1 .scribble::after { display: none; }
   @media (min-width: 900px) { h1 { font-size: 3.4rem; } }
 
-  .hero p.lead { font-size: 1.1rem; color: var(--muted); margin-bottom: 34px; max-width: 480px; }
+  .hero p.lead { font-size: 1.1rem; color: rgba(255,255,255,0.92); margin-bottom: 34px; max-width: 500px; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
   .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border: 1.5px solid rgba(255,255,255,0.55); backdrop-filter: blur(4px); }
+  .hero .btn-outline:hover { background: rgba(255,255,255,0.22); border-color: #fff; }
 
   .stats { display: flex; gap: 40px; margin-top: 48px; flex-wrap: wrap; }
   .stat b { display: block; font-family: 'Fraunces', serif; font-size: 2.1rem; color: var(--mint-dark); font-weight: 700; }
   .stat span { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
-
-  /* Hero photo carousel: framed card, not full-bleed dark scrim */
-  .hero-carousel {
-    position: relative; border-radius: 32px; overflow: hidden; box-shadow: var(--shadow-lg);
-    aspect-ratio: 4 / 4.6; max-height: 560px; border: 8px solid #fff;
-  }
-  @media (min-width: 900px) { .hero-carousel { aspect-ratio: 5 / 5.4; } }
-  .carousel-track { display: flex; height: 100%; width: 500%; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-  .carousel-slide { width: 20%; height: 100%; flex-shrink: 0; }
-  .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hero-carousel::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(0deg, rgba(43,19,50,0.35) 0%, rgba(43,19,50,0) 30%);
-    pointer-events: none;
-  }
-  .hero-float-badge {
-    position: absolute; z-index: 4; background: #fff; border-radius: 20px; box-shadow: var(--shadow-md);
-    padding: 12px 18px; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.85rem; color: var(--choco);
-  }
-  .hero-float-badge.top { top: 20px; left: 20px; }
-  .hero-float-badge.bottom { bottom: 20px; right: 20px; }
-  .hero-float-badge .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--leaf); flex-shrink: 0; }
+  .hero .stat b { color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+  .hero .stat span { color: rgba(255,255,255,0.8); }
 
   .carousel-arrow {
-    position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.92);
-    border: none; width: 42px; height: 42px; border-radius: 50%; font-size: 1.3rem; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; color: var(--choco);
-    box-shadow: var(--shadow-sm); z-index: 5; transition: background .2s, transform .2s;
+    position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.35); width: 44px; height: 44px; border-radius: 50%; font-size: 1.3rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; color: #fff; backdrop-filter: blur(6px);
+    z-index: 5; transition: background .2s, transform .2s;
   }
-  .carousel-arrow:hover { background: #fff; transform: translateY(-50%) scale(1.08); }
-  .carousel-arrow.prev { left: 16px; }
-  .carousel-arrow.next { right: 16px; }
-  .carousel-dots { position: absolute; bottom: 18px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; z-index: 5; }
+  .carousel-arrow:hover { background: rgba(255,255,255,0.32); transform: translateY(-50%) scale(1.08); }
+  .carousel-arrow.prev { left: 20px; }
+  .carousel-arrow.next { right: 20px; }
+  .carousel-dots { position: absolute; bottom: 22px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; z-index: 5; }
   .carousel-dots button {
-    width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.55); border: none;
+    width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.4); border: none;
     cursor: pointer; padding: 0; transition: all .25s;
   }
-  .carousel-dots button.active { background: #fff; width: 22px; border-radius: 6px; }
+  .carousel-dots button.active { background: #fff; width: 24px; border-radius: 6px; }
 
   section { padding: 96px 0; }
   .section-head { text-align: center; max-width: 620px; margin: 0 auto 56px; }
@@ -344,41 +341,37 @@
 </header>
 
 <section class="hero">
-  <div class="hero-blob b1"></div>
-  <div class="hero-blob b2"></div>
-  <div class="wrap">
-    <div class="hero-inner">
-      <div class="hero-content" data-reveal>
-        <span class="tag">Chandanagar, Hyderabad</span>
-        <h1>Ice Cream for Every <span class="scribble">Celebration</span>, Delivered Right</h1>
-        <p class="lead">By Payohima Distributors -- Hyderabad's live ice cream counters and bulk supply for weddings, corporate events, and parties. Trusted event distribution experience, now scooped fresh at your venue.</p>
-        <div class="hero-actions">
-          <a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20ice%20cream%20at%20my%20event." class="btn btn-primary" target="_blank">WhatsApp for a Quote</a>
-          <a href="#pricing" class="btn btn-outline">See Packages</a>
-        </div>
-        <div class="stats">
-          <div class="stat"><b>2</b><span>Service Formats</span></div>
-          <div class="stat"><b>Hyderabad</b><span>Wide Coverage</span></div>
-          <div class="stat"><b>24 hrs</b><span>Quote Response</span></div>
-        </div>
-      </div>
+  <div class="hero-carousel-bg">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-slide"><img src="Images/Img1.png" alt="Rich chocolate scoops with chocolate shavings"></div>
+      <div class="carousel-slide"><img src="Images/Img2.png" alt="Mango and pistachio ice cream cones"></div>
+      <div class="carousel-slide"><img src="Images/Img3.png" alt="Berry parfait with whipped cream"></div>
+      <div class="carousel-slide"><img src="Images/Img4.png" alt="Ice cream cookie sandwiches"></div>
+      <div class="carousel-slide"><img src="Images/Img5.png" alt="Caramel pecan sundae bowl"></div>
+    </div>
+  </div>
+  <div class="hero-overlay"></div>
 
-      <div class="hero-carousel" data-reveal>
-        <div class="carousel-track" id="carouselTrack">
-          <div class="carousel-slide"><img src="Images/Img1.png" alt="Rich chocolate scoops with chocolate shavings"></div>
-          <div class="carousel-slide"><img src="Images/Img2.png" alt="Mango and pistachio ice cream cones"></div>
-          <div class="carousel-slide"><img src="Images/Img3.png" alt="Berry parfait with whipped cream"></div>
-          <div class="carousel-slide"><img src="Images/Img4.png" alt="Ice cream cookie sandwiches"></div>
-          <div class="carousel-slide"><img src="Images/Img5.png" alt="Caramel pecan sundae bowl"></div>
-        </div>
-        <div class="hero-float-badge top"><span class="dot"></span> Freshly Scooped</div>
-        <div class="hero-float-badge bottom">100% Event Ready</div>
-        <button class="carousel-arrow prev" onclick="changeSlide(-1)" aria-label="Previous photo">&#8249;</button>
-        <button class="carousel-arrow next" onclick="changeSlide(1)" aria-label="Next photo">&#8250;</button>
-        <div class="carousel-dots" id="carouselDots"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-content" data-reveal>
+      <span class="tag">Chandanagar, Hyderabad</span>
+      <h1>Ice Cream for Every <span class="scribble">Celebration</span>, Delivered Right</h1>
+      <p class="lead">By Payohima Distributors -- Hyderabad's live ice cream counters and bulk supply for weddings, corporate events, and parties. Trusted event distribution experience, now scooped fresh at your venue.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20ice%20cream%20at%20my%20event." class="btn btn-primary" target="_blank">WhatsApp for a Quote</a>
+        <a href="#pricing" class="btn btn-outline">See Packages</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>2</b><span>Service Formats</span></div>
+        <div class="stat"><b>Hyderabad</b><span>Wide Coverage</span></div>
+        <div class="stat"><b>24 hrs</b><span>Quote Response</span></div>
       </div>
     </div>
   </div>
+
+  <button class="carousel-arrow prev" onclick="changeSlide(-1)" aria-label="Previous photo">&#8249;</button>
+  <button class="carousel-arrow next" onclick="changeSlide(1)" aria-label="Next photo">&#8250;</button>
+  <div class="carousel-dots" id="carouselDots"></div>
 </section>
 
 <section id="services">
