@@ -259,6 +259,23 @@
   .gallery-grid .ph { height: 175px; font-size: 1.6rem; transition: transform .3s; border-radius: 20px; }
   .gallery-grid .ph:hover { transform: scale(1.04) rotate(-1deg); }
 
+  .insta-bg { background: var(--cream-2); }
+  .insta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (min-width: 700px) { .insta-grid { grid-template-columns: repeat(4, 1fr); } }
+  .insta-tile {
+    aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(135deg, var(--mint) 0%, var(--mint-2) 55%, var(--gold) 100%);
+    color: #fff; font-weight: 700; font-size: 0.85rem; box-shadow: var(--shadow-sm);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .insta-tile:hover { transform: translateY(-4px) scale(1.02); box-shadow: var(--shadow-md); }
+  .insta-tile .insta-icon {
+    width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800;
+    backdrop-filter: blur(4px);
+  }
+
   .testi-bg { background: var(--choco); color: #fff; position: relative; overflow: hidden; }
   .testi-bg .section-head h2 { color: #fff; }
   .testi-bg .section-head p { color: #d9c6d9; }
@@ -347,6 +364,7 @@
       <a href="#services">Services</a>
       <a href="#pricing">Pricing</a>
       <a href="#gallery">Gallery</a>
+      <a href="#instagram">Instagram</a>
       <a href="#testimonials">Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -535,6 +553,35 @@
       <div class="ph gold" data-reveal>Photo</div>
       <div class="ph" data-reveal>Photo</div>
       <div class="ph choco" data-reveal>Photo</div>
+    </div>
+  </div>
+</section>
+
+<section id="instagram" class="insta-bg">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="tag">On Instagram</span>
+      <h2>Follow the Latest <span class="scribble gold">Scoops</span></h2>
+      <p>Freshest photos and behind-the-scenes from real events -- posted straight to Instagram.</p>
+    </div>
+    <div class="insta-grid" data-reveal>
+      <!-- INSTAGRAM_EMBEDS_START -->
+      <a class="insta-tile" href="https://www.instagram.com/scoops.hyderabad/" target="_blank" rel="noopener">
+        <span class="insta-icon">IG</span><span>View Post</span>
+      </a>
+      <a class="insta-tile" href="https://www.instagram.com/scoops.hyderabad/" target="_blank" rel="noopener">
+        <span class="insta-icon">IG</span><span>View Post</span>
+      </a>
+      <a class="insta-tile" href="https://www.instagram.com/scoops.hyderabad/" target="_blank" rel="noopener">
+        <span class="insta-icon">IG</span><span>View Post</span>
+      </a>
+      <a class="insta-tile" href="https://www.instagram.com/scoops.hyderabad/" target="_blank" rel="noopener">
+        <span class="insta-icon">IG</span><span>View Post</span>
+      </a>
+      <!-- INSTAGRAM_EMBEDS_END -->
+    </div>
+    <div style="text-align:center; margin-top:34px;" data-reveal>
+      <a href="https://www.instagram.com/scoops.hyderabad/" target="_blank" class="btn btn-primary">Follow @scoops.hyderabad</a>
     </div>
   </div>
 </section>
